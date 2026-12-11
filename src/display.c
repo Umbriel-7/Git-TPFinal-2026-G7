@@ -6,13 +6,15 @@
 #include <stdlib.h>
 #include <string.h>
 #include "display.h"
+#include "settings.h"
 
 void printGrid(Cell **grid, int generation)
 {
+    Settings *s = getSettings();
     printf("\n=== Génération %d ===\n", generation);
     for (int i = 0; i < GRID_SIZE; i++) {
         for (int j = 0; j < GRID_SIZE; j++) {
-            printf("%c ", grid[i][j].status == ALIVE ? SYMBOL_ALIVE : SYMBOL_DEAD);
+            printf("%c ", grid[i][j].status == ALIVE ? s->aliveSymbol : s->deadSymbol);
         }
         printf("\n");
     }
@@ -22,6 +24,7 @@ void printMenu(void)
 {
     printf("\n");
     printf("1 - Génération suivante\n");
+    printf("5 - Paramètres\n");
     printf("0 - Quitter\n");
 }
 

@@ -4,6 +4,7 @@
 
 #include <stdlib.h>
 #include "grid.h"
+#include "settings.h"
 
 Cell **createEmptyGrid(void)
 {
@@ -36,9 +37,10 @@ Cell **createRandomGrid(void)
         return NULL;
     }
 
+    int density = getSettings()->density;
     for (int i = 0; i < GRID_SIZE; i++) {
         for (int j = 0; j < GRID_SIZE; j++) {
-            grid[i][j].status = rand() % 2;
+            grid[i][j].status = ((rand() % 100) < density) ? ALIVE : DEAD;
         }
     }
     return grid;
