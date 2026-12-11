@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include "../src/grid.h"
 #include "../src/rules.h"
+#include "../src/settings.h"
 
 static int failures = 0;
 
@@ -51,6 +52,25 @@ static void testCountNeighbours(void)
     freeGrid(grid);
 }
 
+static void testToroidal(void)
+{
+    printf("countNeighboursAlive (torique)\n");
+    Settings *s = getSettings();
+    int previousToroidal = s->toroidal;
+    s->toroidal = 1;
+
+    Cell **grid = createEmptyGrid();
+    /* On place 3 voisines opposées autour du coin haut-gauche (0, 0) */
+    grid[GRID_SIZE - 1][0].status = ALIVE;             /* voisine du haut */
+    grid[0][GRID_SIZE - 1].status = ALIVE;             /* voisine de gauche */
+    grid[GRID_SIZE - 1][GRID_SIZE - 1].status = ALIVE; /* diagonale opposée */
+
+    CHECK(countNeighboursAlive(grid, 0, 0) == 3, "un coin en mode torique compte les voisines des bords opposés");
+
+    freeGrid(grid);
+    s->toroidal = previousToroidal;
+}
+
 static void testBlinker(void)
 {
     printf("nextGeneration\n");
@@ -72,6 +92,7 @@ int main(void)
 {
     testNextState();
     testCountNeighbours();
+    testToroidal();
     testBlinker();
 
     if (failures > 0) {
